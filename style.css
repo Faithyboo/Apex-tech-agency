@@ -1,0 +1,773 @@
+
+:root {
+  --bg: #09090b;
+  --accent: #22c55e;
+  --accent-hover: #4ade80;
+  --text-light: #fafafa;
+  --text-muted: #a1a1aa;
+}
+
+
+
+/* Remove the browser's default spacing from everything */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Page-wide font and colors */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-light);
+}
+
+
+
+
+h1 {
+  font-size: clamp(36px, 5vw, 60px);   /* never below 36px, never above 60px */
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* The line of text under a section heading */
+.section-desc {
+  font-size: 20px;
+  text-align: center;
+  color: var(--accent);
+  margin-bottom: 48px;
+}
+
+/* Space inside every main section */
+.services,
+.work,
+.about,
+.contact {
+  padding: 100px 8%;
+}
+
+/* Services sits right under the hero, so it needs less space on top */
+.services {
+  padding-top: 40px;
+}
+
+
+
+.animate-in {
+  opacity: 0;                              /* hidden until the animation starts */
+  animation: fadeUp 0.8s ease forwards;    /* forwards = stay visible afterwards */
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.5s; }
+
+/* The menu bar: logo left, links middle, button right */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 8%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--accent-hover);
+}
+
+/* The row of links */
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  position: relative;
+  padding-bottom: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* The hidden underline, shrunk to nothing */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-hover);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text-light);
+}
+
+/* On hover, the underline grows to full width */
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+/* The green button */
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--bg);
+  text-decoration: none;
+  background-color: var(--accent);
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-btn .arrow {
+  transition: transform 0.3s ease;
+}
+
+.nav-btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+}
+
+.nav-btn:hover .arrow {
+  transform: translateX(5px);
+}
+
+
+
+.hero {
+  position: relative;                /* anchor for the glow */
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+  overflow: hidden;                  /* hides the part of the glow that sticks out */
+}
+
+/* The glowing green orb */
+.hero-glow {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.22), transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;              /* clicks pass through it */
+  animation: driftGlow 8s ease-in-out infinite alternate;
+}
+
+@keyframes driftGlow {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(-60px, 40px) scale(1.2); }
+}
+
+/* Layout: text on the left, image on the right */
+.hero-container {
+  position: relative;
+  z-index: 1;                        /* sits above the glow */
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+/* The pill above the heading */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--accent-hover);
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 999px;
+}
+
+/* The pulsing dot, created by CSS */
+.hero-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--accent-hover);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+/* Heading words filled with a gradient */
+.gradient-text {
+  background: linear-gradient(90deg, #4ade80, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;                /* lets the gradient show through the letters */
+}
+
+.hero-desc {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* The hero picture */
+.hero-image {
+  display: block;
+  width: 90%;
+
+  object-fit: cover;                 /* fills the shape without stretching the image */
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.service-card {
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(74, 222, 128, 0.5);
+  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.15);
+}
+
+.service-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover h3 {
+  color: var(--accent-hover);
+}
+
+.service-card p {
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Scroll reveal: cards slide in as they enter the screen */
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Only runs in browsers that support scroll animations */
+@supports (animation-timeline: view()) {
+  .service-card {
+    animation: cardReveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+
+  .service-card:nth-child(2) {
+    animation-range: entry 40% entry 80%;
+  }
+
+  .service-card:nth-child(3) {
+    animation-range: entry 60% entry 100%;
+  }
+}
+
+
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* A frame that hides the picture when it zooms */
+.work-card {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+/* Layer 1: the picture */
+.work-thumb {
+  position: absolute;
+  inset: 0;                          /* stretch to fill the whole card */
+  transition: transform 0.5s ease;
+}
+
+.thumb-1 { background: linear-gradient(135deg, #064e3b, #22c55e); }
+.thumb-2 { background: linear-gradient(135deg, #0c4a6e, #22d3ee); }
+.thumb-3 { background: linear-gradient(135deg, #3b0764, #c084fc); }
+.thumb-4 { background: linear-gradient(135deg, #150702, #fb923c); }
+
+.work-card:hover .work-thumb {
+  transform: scale(1.08);            /* zoom in 8% */
+}
+
+/* Layer 2: the text, stuck to the bottom */
+.work-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.work-info h3 {
+  font-size: 20px;
+}
+
+/* The description starts hidden and slightly low */
+.work-info p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* On hover, it fades in and slides up */
+.work-card:hover .work-info p {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+/* Intro */
+.about-intro {
+  max-width: 700px;
+  margin: 0 auto 48px;               /* auto left/right centers the block */
+}
+
+.section-label {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent-hover);
+}
+
+.about-text {
+  font-size: 25px;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Mission and vision */
+.about-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.about-card {
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--accent);   /* thicker green edge on the left only */
+  border-radius: 16px;
+}
+
+.about-card h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.about-card p {
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* Expertise and team blocks */
+.about-expertise,
+.about-team,
+.about-stats {
+  margin-top: 64px;
+}
+
+.about-subtitle {
+  margin-bottom: 20px;
+  font-size: 22px;
+  text-align: center;
+}
+
+/* Expertise chips */
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;                   /* chips drop to the next line when the row is full */
+  justify-content: center;
+  gap: 12px;
+}
+
+.chips li {
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--text-light);
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 999px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.chips li:hover {
+  transform: translateY(-2px);
+  background: rgba(74, 222, 128, 0.18);
+}
+
+/* Team */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.team-card {
+  padding: 34px 24px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(74, 222, 128, 0.5);
+  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.15);
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;               /* auto left/right centers the circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: var(--bg);
+  background: linear-gradient(135deg, #4ade80, #22d3ee);
+  border-radius: 50%;
+}
+
+.team-card h4 {
+  font-size: 18px;
+}
+
+.role {
+  margin-bottom: 12px;
+  font-size: 18px;
+  color: var(--accent-hover);
+}
+
+.bio {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Statistics: numbers that count up
+   @property tells the browser that --num is a whole number,
+   so it can animate smoothly from 0 to the final value. */
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.stat-item {
+  padding: 32px 16px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  color: var(--accent-hover);
+  counter-reset: num var(--num);     /* copy --num into a counter */
+}
+
+.stat-number::after {
+  content: counter(num) var(--suffix, "");   /* print the counter, then + or % */
+}
+
+.stat-label {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Each stat sets its final number and its ending symbol */
+.stat-projects     { --num: 45; --suffix: "+"; }
+.stat-clients      { --num: 30; --suffix: "+"; }
+.stat-years        { --num: 5;  --suffix: "+"; }
+.stat-satisfaction { --num: 99; --suffix: "%"; }
+
+@keyframes countUp {
+  from { --num: 0; }
+}
+
+/* Counts as you scroll (browsers that support it) */
+@supports (animation-timeline: view()) {
+  .stat-number {
+    animation: countUp linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+/* Works in every browser: counts again when you hover a box */
+.stat-item:hover .stat-number {
+  animation: countUp 1.5s ease-out;
+}
+
+
+/* ==========================================================================
+   10. CONTACT
+   ========================================================================== */
+.contact-form {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Name and email side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;              /* use the page font, not the browser's default */
+  font-size: 15px;
+  color: var(--text-light);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group textarea {
+  resize: vertical;                  /* can be dragged taller, not wider */
+}
+
+.form-group ::placeholder {
+  color: #71717a;
+}
+
+/* When you click into a field */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+}
+
+/* The send button */
+.form-btn {
+  align-self: flex-start;            /* don't stretch across the whole form */
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 25px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--bg);
+  background-color: var(--accent-hover);
+  border: 2px solid var(--accent-hover);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.form-btn .arrow {
+  transition: transform 0.3s ease;
+}
+
+.form-btn:hover {
+  color: var(--accent-hover);
+  background-color: transparent;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+}
+
+.form-btn:hover .arrow {
+  transform: translateX(5px);
+}
+
+
+/* ==========================================================================
+   11. FOOTER
+   ========================================================================== */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 8%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+
+/* ==========================================================================
+   12. RESPONSIVE (PHONES)
+   Media queries must stay at the very bottom: when two rules conflict,
+   the later one wins, so these must come after the rules they override.
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Navbar stacks vertically */
+  .navbar {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 6%;
+  }
+
+  .nav-links {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Hero: image drops below the text */
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  /* Less empty space on small screens */
+  .services,
+  .work,
+  .about,
+  .contact {
+    padding: 60px 6%;
+  }
+
+  /* One column for every grid */
+  .services-grid,
+  .work-grid,
+  .about-cards,
+  .team-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Stats become a 2 by 2 grid */
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer stacks and centers */
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    padding: 24px 6%;
+    text-align: center;
+  }
+}
+
+/* Touch screens can't hover, so always show the work descriptions */
+@media (hover: none) {
+  .work-info p {
+    opacity: 1;
+    transform: none;
+  }
+}
